@@ -7,6 +7,7 @@ r = 30;
 sides = 6;
 thick = 10;
 notch = 2;
+doublenotch = true;
 spacing = 3;
 
 frame = 10;
@@ -51,7 +52,9 @@ module wedge(round = false) {
 			else rotate(90 - 180 / sides) circle(r, $fn = sides);
 			intersection_for(a = [-1, 1]) rotate(a * (90 - 180 / sides)) translate([-r, 0, 0]) square(r * 2);
 		}
-		rotate(-180 / sides) translate([0, r / 2, 0]) circle(notch, $fn = 4);
+		if(doublenotch) for(i = [-1, 1]) rotate(i * 180 / sides) translate([0, r / 2 + i * notch, 0]) circle(notch, $fn = 4);
+		else rotate(-180 / sides) translate([0, r / 2, 0]) circle(notch, $fn = 4);
 	}
-	rotate(180 / sides) translate([0, r / 2, 0]) circle(notch, $fn = 4);
+	if(doublenotch) for(i = [-1, 1]) rotate(i * -180 / sides) translate([0, r / 2 + i * notch, 0]) circle(notch, $fn = 4);
+		elserotate(180 / sides) translate([0, r / 2, 0]) circle(notch, $fn = 4);
 }
