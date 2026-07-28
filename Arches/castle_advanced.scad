@@ -11,7 +11,7 @@ $fs = .2;
 $fa = 2;
 //make the basic castle and then subtract off the windows/door
 difference() {
-	for(side = [0:1:3]) {
+	union() for(side = [0:1:3]) {
 		rotate(90 * side) {
 			translate([-wall / 2, wall / 2, 0]) {
 				translate([0, -thick / 2, 0]) {
